@@ -1,0 +1,55 @@
+@model IEnumerable<InventoryMvcApp.Models.Borrower>
+@{
+    ViewData["Title"] = "Borrowers";
+}
+
+<h2 class="mb-3">Borrowers</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Create" method="post" class="card card-body shadow-sm mb-3">
+    <div class="row g-2">
+        <div class="col-md-5">
+            <input name="fullName" class="form-control" placeholder="Full name" required />
+        </div>
+        <div class="col-md-4">
+            <input name="idNumber" class="form-control" placeholder="ID number" required />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success w-100">Add Borrower</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>ID Number</th>
+            <th>Borrow Records</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.Id</td>
+                <td>@b.FullName</td>
+                <td>@b.IdNumber</td>
+                <td><span class="badge bg-secondary">@b.BorrowRecords.Count</span></td>
+                <td class="d-flex gap-1">
+                    <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@b.Id" method="post"
+                          onsubmit="return confirm('Delete this borrower?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

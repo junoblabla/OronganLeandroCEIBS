@@ -1,0 +1,28 @@
+@model InventoryMvcApp.Models.BorrowRecord
+@{
+    ViewData["Title"] = "New Borrow";
+}
+
+<h2>New Borrow</h2>
+
+<form asp-action="Create" method="post" class="card card-body shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="BorrowerId" class="form-label">Borrower</label>
+            <select asp-for="BorrowerId" asp-items="ViewBag.Borrowers" class="form-select"></select>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="EquipmentId" class="form-label">Equipment</label>
+            <select asp-for="EquipmentId" asp-items="ViewBag.Equipment" class="form-select"></select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" class="form-control" />
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Borrow</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </div>
+</form>
